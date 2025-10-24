@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中午吃什么 - 抽奖版</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f4f4f4;
+            padding: 50px;
+        }
+        h1 {
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 18px;
+            margin: 20px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #lunchResult, #prizeResult {
+            font-size: 24px;
+            margin-top: 20px;
+            color: #007BFF;
+        }
+    </style>
+</head>
+<body>
+    <h1>中午吃什么？</h1>
+    <p>点击按钮随机推荐午餐选项！</p>
+    <button onclick="suggestLunch()">推荐午餐</button>
+    <div id="lunchResult"></div>
+
+    <h2>抽奖环节</h2>
+    <p>点击抽奖，赢取虚拟奖品！</p>
+    <button onclick="drawPrize()">抽奖</button>
+    <div id="prizeResult"></div>
+
+    <script>
+        // 午餐选项数组
+        const lunchOptions = [
+            "炒饭",
+            "面条",
+            "汉堡",
+            "沙拉",
+            "披萨",
+            "饺子",
+            "米饭配菜",
+            "三明治",
+            "寿司",
+            "汤面"
+        ];
+
+        // 奖品数组
+        const prizes = [
+            "恭喜！中了免费午餐券！",
+            "抱歉，没中奖，再试试吧~",
+            "中奖了！一份甜点！",
+            "运气不错！饮料一杯！",
+            "大奖！餐厅代金券100元！",
+            "小奖！薯条一份！",
+            "没中，继续努力！",
+            "中了！咖啡一杯！",
+            "惊喜！水果一份！",
+            "幸运！冰淇淋一个！"
+        ];
+
+        function suggestLunch() {
+            const randomIndex = Math.floor(Math.random() * lunchOptions.length);
+            document.getElementById('lunchResult').innerText = "推荐：" + lunchOptions[randomIndex];
+        }
+
+        function drawPrize() {
+            const randomIndex = Math.floor(Math.random() * prizes.length);
+            document.getElementById('prizeResult').innerText = prizes[randomIndex];
+        }
+    </script>
+</body>
+</html>
